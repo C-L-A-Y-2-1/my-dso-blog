@@ -5,7 +5,6 @@ This document describes the setup of a virtual server for this Docusaurus projec
 ## Table of Contents
 
 - [Prerequisites](#prerequisites)
-- [Server information](#server-information)
 - [1. SSH key setup](#1-ssh-key-setup)
 - [2. Disable password authentication](#2-disable-password-authentication)
 - [3. Install and configure NGINX](#3-install-and-configure-nginx)
@@ -24,18 +23,6 @@ This document describes the setup of a virtual server for this Docusaurus projec
 
 Do not place private keys, passwords, or private configuration values in this repository.
 
-## Server information
-
-Replace the placeholders below with the actual values for the server:
-
-```text
-Server IP address: <SERVER_IP>
-Server username: <SERVER_USER>
-Website URL: http://<SERVER_IP>
-```
-
-The server IP address may be shared in the project submission so that the mentor can verify the configuration.
-
 ## 1. SSH key setup
 
 ### Generate a key pair locally
@@ -50,24 +37,7 @@ The private key should remain on the local computer. Only the public key is adde
 
 ### Add the public key to the server
 
-On the local computer, copy the public key to the server:
-
-```bash
-ssh-copy-id -i ~/.ssh/id_ed25519.pub <SERVER_USER>@<SERVER_IP>
-```
-
-The public key is added to `~/.ssh/authorized_keys` for the selected server user.
-
-Alternatively, log in to the server and append the public key manually:
-
-```bash
-mkdir -p ~/.ssh
-chmod 700 ~/.ssh
-nano ~/.ssh/authorized_keys
-chmod 600 ~/.ssh/authorized_keys
-```
-
-Never paste the private key or its content into GitHub or this documentation.
+Copy the public key to the server user's `~/.ssh/authorized_keys` file using your preferred SSH workflow.
 
 ### Verify key-based login
 
@@ -281,10 +251,6 @@ Test an isolated configuration file when applicable:
 sudo nginx -t -c /path/to/nginx.conf
 ```
 
-Open the following address in a browser:
-
-```text
-http://<SERVER_IP>
-```
+Open the server address in a browser.
 
 The browser should display the custom HTML page or the deployed Docusaurus page instead of the default NGINX page.
